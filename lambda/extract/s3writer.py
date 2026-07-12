@@ -46,6 +46,7 @@ def write_ticker_partition(df: pd.DataFrame, ticker: str, trade_date: str) -> st
     raw/stocks/date=YYYY-MM-DD/ticker=AAPL/data.parquet"""
     key = f"raw/stocks/date={trade_date}/ticker={ticker}/data.parquet"
     buffer = io.BytesIO()
+    df = df.drop(columns=["date", "ticker"])
     df.to_parquet(buffer, index=False, engine="pyarrow")
     s3.put_object(Bucket=BUCKET, Key=key, Body=buffer.getvalue())
     return key
