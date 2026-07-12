@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_stocks
+    description: "Staged daily OHLCV stock data, cleaned and renamed from the raw source."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - ticker
+            - trade_date
+    columns:
+      - name: ticker
+        description: "Stock ticker symbol"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA']
+      - name: trade_date
+        description: "Trading date"
+        data_tests:
+          - not_null
+      - name: close
+        description: "Closing price"
+        data_tests:
+          - not_null

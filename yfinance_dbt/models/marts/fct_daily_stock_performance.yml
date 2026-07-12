@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: fct_daily_stock_performance
+    description: "Daily stock performance fact table, joined with company dimension."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - ticker
+            - trade_date
+    columns:
+      - name: ticker
+        description: "Stock ticker symbol"
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_company')
+              field: ticker
+      - name: trade_date
+        description: "Trading date"
+        data_tests:
+          - not_null
+      - name: company_name
+        description: "Full company name, joined from dim_company"
+        data_tests:
+          - not_null

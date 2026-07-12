@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: dim_company
+    description: "Company dimension — ticker to display name mapping."
+    columns:
+      - name: ticker
+        description: "Stock ticker symbol"
+        data_tests:
+          - not_null
+          - unique
+      - name: company_name
+        description: "Full company display name"
+        data_tests:
+          - not_null

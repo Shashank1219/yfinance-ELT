@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: yfinance_raw
+    database: FINANCE_DW
+    schema: RAW
+    tables:
+      - name: stocks_raw
+        description: "Raw daily OHLCV stock data, mirrored from the processed S3 layer via COPY INTO. No transformation applied."
+        config:
+          loaded_at_field: "date::timestamp_ntz"
+          freshness:
+            warn_after: {count: 48, period: hour}
+            error_after: {count: 72, period: hour}
+        columns:
+          - name: ticker
+            description: "Stock ticker symbol"
+          - name: date
+            description: "Trading date"
+          - name: open
+            description: "Opening price"
+          - name: high
+            description: "Highest price during the trading day"
+          - name: low
+            description: "Lowest price during the trading day"
+          - name: close
+            description: "Closing price"
+          - name: volume
+            description: "Shares traded"
+          - name: daily_return
+            description: "Day-over-day percentage change in closing price, computed in the Glue ETL layer"
+          - name: trading_volume_usd
+            description: "Approximate dollar volume traded (close price * volume)"
